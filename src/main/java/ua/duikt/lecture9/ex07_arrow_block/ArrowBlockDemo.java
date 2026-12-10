@@ -1,0 +1,31 @@
+package ua.duikt.lecture9.ex07_arrow_block;
+
+public class ArrowBlockDemo {
+    public static void main(String[] args) {
+        String courseType = "практика";
+        boolean extraResources;
+        String category = switch (courseType) {
+            case "лекція", "семінар" -> {
+                extraResources = false;
+                yield "Теоретичний курс";
+            }
+            case "практика", "лабораторна" -> {
+                extraResources = true;
+                yield "Практичний курс";
+            }
+            case "курсовий проект" -> {
+                extraResources = true;
+                yield "Проектний курс";
+            }
+            default -> {
+                extraResources = false;
+                yield "Інше";
+            }
+        };
+
+        System.out.println("Категорія курсу: " + category);
+        if (extraResources) {
+            System.out.println("Необхідна плата за додаткові ресурси.");
+        }
+    }
+}

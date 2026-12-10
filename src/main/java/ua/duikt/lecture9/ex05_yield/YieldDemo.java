@@ -1,0 +1,15 @@
+package ua.duikt.lecture9.ex05_yield;
+
+public class YieldDemo {
+    public static void main(String[] args) {
+        String subjectType = "практика";
+        String assessmentType = switch (subjectType) {
+            case "лекція", "семінар" -> { yield "тест"; }
+            case "практика", "лабораторна" -> { yield "лабораторна робота"; }
+            case "курсовий проект" -> { yield "іспит"; }
+            default -> { yield "інше"; }
+        };
+
+        System.out.println("Тип оцінювання для дисципліни: " + assessmentType);
+    }
+}
